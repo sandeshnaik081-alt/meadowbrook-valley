@@ -1,10 +1,22 @@
 # 🌾 Meadowbrook Valley
 
+<p align="center">
+  <a href="https://sandeshnaik081-alt.github.io/meadowbrook-valley/">
+    <img src="https://img.shields.io/badge/▶%EF%B8%8F%20PLAY%20LIVE%20IN%20BROWSER-CLICK%20HERE-success?style=for-the-badge&logo=google-chrome&logoColor=white&color=2e7d32" alt="Play Live In Browser" height="48">
+  </a>
+</p>
+
+<p align="center">
+  <strong>🔗 Direct Playable URL:</strong> <a href="https://sandeshnaik081-alt.github.io/meadowbrook-valley/">https://sandeshnaik081-alt.github.io/meadowbrook-valley/</a>
+</p>
+
+---
+
 > An exhaustive, persistent, interactive farming RPG inspired by *Stardew Valley*. Built entirely in modern HTML5, CSS3, and Vanilla JavaScript with a procedural 16-bit Web Audio synthesizer and zero external runtime dependencies.
 
 ![Version](https://img.shields.io/badge/version-1.0.0-success.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)
+![Platform](https://img.shields.io/badge/platform-Web%20%7C%20Mobile%20%7C%20Desktop-brightgreen.svg)
 
 ---
 
@@ -33,16 +45,17 @@
 - **Full 6-Room Restoration:** Crafts Room (Bridge Repair), Pantry (Greenhouse), Boiler Room (Minecarts), Fish Tank (Panning & Boulder Clear), and Vault (Desert Bus).
 
 ### 🔊 6. Procedural 16-Bit Web Audio Synthesizer
-- Built-in Web Audio API sound generator producing tool swings, crop harvest fanfares, mining clinks, sword slashes, fishing bites, coin registers, dialogue beeps, and sleep chimes—**100% offline with zero external audio files needed!**
+- Built-in Web Audio API generator producing tool swings, crop harvest fanfares, mining clinks, sword slashes, fishing bites, coin registers, dialogue beeps, and sleep chimes—**100% offline with zero external audio files needed!**
 
 ---
 
-## 🚀 How to Run Locally
+## 🚀 How to Play
 
-### Method 1: Instant Browser Play
-Simply double-click `index.html` in your file explorer to open and play directly in any modern browser (Chrome, Edge, Firefox, Safari)!
+### 🌐 Play Directly Online
+Click here to play instantly in your browser:  
+👉 **[Play Meadowbrook Valley Online](https://sandeshnaik081-alt.github.io/meadowbrook-valley/)**
 
-### Method 2: Local HTTP Server (Python)
+### 💻 Play Locally
 ```bash
 # Navigate to the project folder
 cd meadowbrook-valley
@@ -50,26 +63,7 @@ cd meadowbrook-valley
 # Start a local web server
 python -m http.server 8000
 ```
-Open your browser and navigate to: **`http://localhost:8000`**
-
----
-
-## 🌐 How to Publish to GitHub & GitHub Pages
-
-To make your game public on GitHub and playable online via GitHub Pages:
-
-1. **Create a new repository** on GitHub (e.g. `meadowbrook-valley`).
-2. **Push your local repository:**
-   ```bash
-   git remote add origin https://github.com/YOUR_USERNAME/meadowbrook-valley.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. **Enable GitHub Pages:**
-   - Go to **Settings** ➔ **Pages** in your GitHub repository.
-   - Under **Source**, select `Deploy from a branch` and choose `main` / `root`.
-   - Click **Save**.
-   - Your game is now live on the internet at `https://YOUR_USERNAME.github.io/meadowbrook-valley/`!
+Open your browser at: **`http://localhost:8000`**
 
 ---
 
