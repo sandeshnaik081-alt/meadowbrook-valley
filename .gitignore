@@ -1,0 +1,7 @@
+# Meadowbrook Valley Gitignore
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+node_modules/
+write_*.py

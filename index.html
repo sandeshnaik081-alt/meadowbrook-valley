@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meadowbrook Valley - Cozy Farming RPG</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+</head>
+<body>
+
+  <div id="game-container">
+    
+    <!-- Top HUD Banner -->
+    <header id="game-header">
+      <div class="hud-group">
+        <div class="hud-badge" id="hud-date">Year 1, Spring Day 1</div>
+        <div class="hud-badge" id="hud-time">⏰ 06:00 AM</div>
+        <div class="hud-badge" id="hud-weather">☀️ Sunny</div>
+        <div class="hud-badge" id="hud-luck">Luck: 🍀 Good</div>
+      </div>
+
+      <div class="hud-group">
+        <!-- Vitals -->
+        <div class="vital-bar-container">
+          <div class="vital-bar">
+            <div id="energy-fill" class="vital-fill" style="width: 100%;"></div>
+            <span id="energy-text" class="vital-text">270 / 270</span>
+          </div>
+          <div class="vital-bar">
+            <div id="health-fill" class="vital-fill" style="width: 100%;"></div>
+            <span id="health-text" class="vital-text">100 / 100</span>
+          </div>
+        </div>
+
+        <div class="hud-badge gold-badge" id="hud-gold">💰 500 G</div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-sleep" class="hud-btn sleep-btn">🌙 Sleep</button>
+        <button id="btn-save" class="hud-btn">💾 Save</button>
+        <button id="btn-export" class="hud-btn">📤 Export</button>
+        <button id="btn-import" class="hud-btn">📥 Import</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav id="nav-tabs">
+      <button class="tab-btn active" data-tab="farm">🌾 Farm</button>
+      <button class="tab-btn" data-tab="mines">⛏️ Mines</button>
+      <button class="tab-btn" data-tab="fishing">🎣 Fishing</button>
+      <button class="tab-btn" data-tab="social">👥 Town & Social</button>
+      <button class="tab-btn" data-tab="shops">🏪 Pierre's Shop</button>
+      <button class="tab-btn" data-tab="community">🏛️ Community Center</button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main id="game-main">
+      
+      <!-- Panel 1: Farm Grid -->
+      <section id="panel-farm" class="game-panel active">
+        <div class="farm-container">
+          <div class="farm-controls-hint">
+            💡 Select a tool/seed below and click on soil plots. Clear debris ➔ Till with Hoe ➔ Plant seeds ➔ Water with Can! (Right-click hotbar to ship).
+          </div>
+          <div id="farm-grid"></div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Mines & Dungeon Crawling -->
+      <section id="panel-mines" class="game-panel">
+        <div class="mines-container">
+          <div class="mines-header">
+            <h2 id="mine-floor-display">Floor 1 - Earth Caverns</h2>
+            <div>
+              <label for="elevator-select">Elevator: </label>
+              <select id="elevator-select"></select>
+            </div>
+          </div>
+          
+          <h3>Monsters in Area:</h3>
+          <div id="monster-arena" class="monster-arena"></div>
+
+          <h3>Ore & Gem Nodes:</h3>
+          <div id="ore-nodes" class="ore-nodes-list"></div>
+
+          <button id="btn-ladder" class="btn-ladder" style="display: none;">🪜 Descend Ladder</button>
+        </div>
+      </section>
+
+      <!-- Panel 3: Fishing Minigame -->
+      <section id="panel-fishing" class="game-panel">
+        <div class="fishing-container">
+          <div class="fishing-controls">
+            <label for="fish-location">Location: </label>
+            <select id="fish-location">
+              <option value="Ocean">🌊 Ocean Beach</option>
+              <option value="River">🏞️ Forest River</option>
+              <option value="Mountain Lake">⛰️ Mountain Lake</option>
+            </select>
+            <button id="btn-cast-rod" class="hud-btn">🎣 Cast Fishing Rod</button>
+          </div>
+
+          <p id="fishing-status-text" style="font-weight: 800; color: #01579b;">Ready to cast into the waters!</p>
+          
+          <canvas id="fishing-canvas" width="300" height="260"></canvas>
+
+          <button id="btn-reel" class="btn-reel" disabled>HOLD TO REEL</button>
+        </div>
+      </section>
+
+      <!-- Panel 4: Town & Social -->
+      <section id="panel-social" class="game-panel">
+        <h2 style="margin-bottom: 12px;">Meadowbrook Valley Villagers</h2>
+        <div id="social-list" class="social-list"></div>
+      </section>
+
+      <!-- Panel 5: Pierre's Shop -->
+      <section id="panel-shops" class="game-panel">
+        <h2 style="margin-bottom: 12px;">Pierre's General Store</h2>
+        <div id="shop-seeds" class="shop-grid"></div>
+      </section>
+
+      <!-- Panel 6: Community Center -->
+      <section id="panel-community" class="game-panel">
+        <h2 style="margin-bottom: 12px;">The Community Center Restoration</h2>
+        <div id="community-rooms"></div>
+      </section>
+
+      <!-- Sidebar Action Log -->
+      <aside id="game-sidebar">
+        <div class="sidebar-title">📜 Journal & Action Log</div>
+        <div id="action-log"></div>
+      </aside>
+
+    </main>
+
+    <!-- Bottom Hotbar Inventory -->
+    <footer id="game-footer">
+      <div id="hotbar-slots"></div>
+    </footer>
+
+  </div>
+
+  <!-- Dialogue Modal -->
+  <div id="dialogue-modal" class="modal-overlay">
+    <div class="dialogue-box">
+      <div class="dialogue-header">
+        <span id="dialogue-npc-icon" style="font-size: 36px;">🔮</span>
+        <div>
+          <h3 id="dialogue-title">Abigail</h3>
+          <div id="dialogue-hearts" style="font-size: 13px; color: #e53935;">Friendship: ❤️❤️</div>
+        </div>
+      </div>
+      <div id="dialogue-text" class="dialogue-text">"Welcome to our valley!"</div>
+      <button id="btn-close-dialogue" class="hud-btn" style="align-self: flex-end;">Close</button>
+    </div>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="src/audio.js"></script>
+  <script src="src/database.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
